@@ -25,7 +25,7 @@ def person(name,loc,skin=SKIN,shirt=(255,120,30),pants=(40,170,200),hair=(110,70
     for s in (-1,1):
         b=capsule(0.03,0.16*big,(s*0.22*big,-0.55*big,0.85*big),(40,30,30),h,rot=(0,math.pi/2,0)); c['brows'].append(b)
     if cap:
-        sph(0.66*big,(0,0.0,0.78*big),cap,h,scale=(1,1,0.62)); box(0.5*big,0.5*big,0.06,(0,0.6*big,0.62*big),cap,h)
+        sph(0.66*big,(0,0.06,0.92*big),cap,h,scale=(1,1,0.55)); sph(0.36*big,(0,-0.5*big,0.86*big),cap,h,scale=(1.2,1,0.18))
     if ponytail:
         sph(0.3*big,(0,0.62*big,0.75*big),hair,h,scale=(0.8,1,1.3))
     if mustache:
@@ -38,11 +38,11 @@ def person(name,loc,skin=SKIN,shirt=(255,120,30),pants=(40,170,200),hair=(110,70
     return c
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    sc=setup(); sc.display.render_aa='FXAA'; sc.view_settings.exposure=0.35
+    sc=setup(); sc.display.render_aa='FXAA'; sc.view_settings.exposure=0.9
     w=bpy.data.worlds.new('w'); sc.world=w; w.color=(0.55,0.75,0.95)
     # floor checker
     import bmesh
-    for parity,col in ((0,(236,226,200)),(1,(70,170,170))):
+    for parity,col in ((0,(235,238,250)),(1,(90,110,200))):
         me=bpy.data.meshes.new('floor%d'%parity); bm=bmesh.new()
         for i in range(-10,10):
             for j in range(-6,40):
@@ -50,7 +50,8 @@ def build():
                 vs=[bm.verts.new((i*1.2,j*1.2,0)),bm.verts.new((i*1.2+1.2,j*1.2,0)),bm.verts.new((i*1.2+1.2,j*1.2+1.2,0)),bm.verts.new((i*1.2,j*1.2+1.2,0))]; bm.faces.new(vs)
         bm.to_mesh(me); ob=bpy.data.objects.new('floor%d'%parity,me); bpy.context.collection.objects.link(ob); ob.data.materials.append(M(col))
     # walls
-    box(24,70,0.2,(0,18,8),(250,236,200)); box(24,0.3,8,(0,44,4),(250,214,120)); box(24,0.3,8,(0,-8,4),(250,214,120)); box(0.3,60,8,(-11,18,4),(250,200,110)); box(0.3,60,8,(11,18,4),(250,200,110))
+    box(24,70,0.2,(0,18,8),(60,70,150)); box(24,0.3,8,(0,44,4),(110,140,235)); box(24,0.3,8,(0,-8,4),(110,140,235)); box(0.3,60,8,(-11,18,4),(100,125,225)); box(0.3,60,8,(11,18,4),(100,125,225))
+    box(24,0.35,1.4,(0,43.8,0.7),(40,50,110)); box(0.35,60,1.4,(-10.8,18,0.7),(40,50,110)); box(0.35,60,1.4,(10.8,18,0.7),(40,50,110))
     for k in range(6):
         box(0.05,3.2,2.6,(-10.82,2+k*7,4.2),(160,215,245)); box(0.05,3.2,2.6,(10.82,2+k*7,4.2),(160,215,245))
     box(9,0.1,1.4,(0,43.8,6.2),(220,60,60))

@@ -48,11 +48,12 @@ def character(name,loc=(0,0,0),skin=(244,196,160),shirt=(255,120,30),pants=(40,1
             torus(0.2*big,0.035,(s*0.24*big,-0.58*big,0.6*big),glasses,head,rot=(math.pi/2,0,0))
             sph(0.17*big,(s*0.24*big,-0.55*big,0.6*big),(255,255,255),head,scale=(1,0.4,1))
         else:
-            sph(0.15*big,(s*0.22*big,-0.53*big,0.62*big),(255,255,255),head,scale=(1,0.45,1.15))
-        sph(0.07*big,(s*0.22*big,-0.6*big,0.6*big),(20,18,24),head,scale=(1,0.5,1))
+            sph(0.19*big,(s*0.23*big,-0.5*big,0.62*big),(255,255,255),head,scale=(1,0.45,1.2))
+        sph(0.095*big,(s*0.23*big,-0.6*big,0.6*big),(25,22,30),head,scale=(1,0.5,1.05))
+        sph(0.03*big,(s*0.23*big+0.035*big,-0.65*big,0.65*big),(255,255,255),head)
         sph(0.1*big,(s*0.38*big,-0.5*big,0.38*big),(255,140,160),head,scale=(1,0.3,0.7))
-    if nose: sph(0.11*big,(0,-0.63*big,0.45*big),nose,head)
-    mouth=sph(0.12*big,(0,-0.58*big,0.22*big),(70,20,30),head,scale=(1.2,0.3,0.45))
+    if nose: sph(0.075*big,(0,-0.63*big,0.45*big),nose,head)
+    mouth=sph(0.12*big,(0,-0.58*big,0.22*big),(90,20,35),head,scale=(1.2,0.3,0.45))
     if hat: cyl(0.5*big,0.25,(0,0,1.15*big),hat,head)
     arms={}
     for s,nm in ((-1,'L'),(1,'R')):
@@ -67,8 +68,8 @@ def character(name,loc=(0,0,0),skin=(244,196,160),shirt=(255,120,30),pants=(40,1
     return dict(root=root,hips=hips,head=head,arms=arms,legs=legs,mouth=mouth)
 def setup(scene_res=(1080,1920)):
     sc=bpy.context.scene; sc.render.engine='BLENDER_WORKBENCH'; sc.render.resolution_x,sc.render.resolution_y=scene_res
-    sh=sc.display.shading; sh.light='FLAT'; sh.color_type='MATERIAL'; sh.show_object_outline=True; sh.object_outline_color=(0.02,0.02,0.03)
-    sh.show_shadows=True; sh.shadow_intensity=0.35; sh.show_cavity=False; sh.show_specular_highlight=False
+    sh=sc.display.shading; sh.light='STUDIO'; sh.studio_light='paint.sl' if False else sh.studio_light; sh.color_type='MATERIAL'; sh.show_object_outline=True; sh.object_outline_color=(0.02,0.02,0.03)
+    sh.show_shadows=True; sh.shadow_intensity=0.35; sh.show_cavity=True; sh.cavity_type='WORLD'; sh.cavity_ridge_factor=0.6; sh.cavity_valley_factor=0.8; sh.show_specular_highlight=False
     sc.display.shadow_shift=0.1; sc.display.light_direction=(0.4,-0.6,0.7)
     sc.view_settings.view_transform='Standard'
     sc.render.film_transparent=False
