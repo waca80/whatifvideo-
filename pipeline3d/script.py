@@ -1,0 +1,21 @@
+N='am_michael'
+LINES=[
+('h1',"You just got your lunch, and the tray is full.",N),
+('a1',"Spaghetti. Chocolate milk. And the last pudding cup in the entire school.",N),
+('a2',"Your mission. Get to the cool kids' table, all the way across the cafeteria.",N),
+('a3',"And your crush is sitting right there.",N),
+('a4',"So you start walking. Like a fully grown adult.",N),
+('b1',"Eyes forward. Don't trip. Don't trip. Don't trip.",N),
+('b2',"Obstacle one. A backpack in the aisle. You hop it like an Olympic hurdler.",N),
+('b3',"Obstacle two. Some kid shoves his chair back. You spin around him like a [b:damn] ballerina.",N),
+('b4',"And then you see it. Wet floor.",N),
+('c1',"You see it way too late.",N),
+('c2',"Your feet leave the ground. The tray leaves your hands. Time slows down.",N),
+('c3',"The pudding is flying. The milk is flying. You are flying.",N),
+('c4',"And the spaghetti lands, perfectly, on the vice principal's bald head.",N),
+('d1',"Dead silence. The whole cafeteria is staring. Your crush is staring.",N),
+('d2',"The vice principal slowly picks one noodle off his head. Eats it. And says,",N),
+('v1',"Needs more salt.",'bm_george'),
+('e1',"The entire cafeteria loses it. Standing ovation. You're a legend now.",N),
+('e2',"You still haven't eaten. Comment if this has ever happened to you.",N),
+]
