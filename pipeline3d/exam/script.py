@@ -1,0 +1,21 @@
+N='am_michael'
+LINES=[
+('h1',"Final exam. Dead silence. And your phone is on full volume.",N),
+('a1',"Then your pocket starts buzzing.",N),
+('a2',"Miss Grimm can hear a pencil drop from three states away.",N),
+('a3',"So you do the only logical thing. You hide the phone in your shoe.",N),
+('b1',"And then it rings. Full blast. Your ringtone is an air horn remix.",N),
+('b2',"Twenty eight heads turn at the exact same time.",N),
+('b3',"So you start beatboxing. To cover it up. Like a genius.",N),
+('b4',"And somehow, the whole class starts vibing.",N),
+('c1',"Miss Grimm is coming. And she is not vibing.",N),
+('c2',"You panic. You kick that shoe as hard as you possibly can.",N),
+('c3',"It flies across the room in slow motion.",N),
+('c4',"And lands perfectly in the class fish tank.",N),
+('c5',"The goldfish did not sign up for this.",N),
+('d1',"Miss Grimm fishes it out. Dripping. Furious.",N),
+('d2',"But the ringing doesn't stop. Because it's coming from her pocket.",N),
+('d3',"It was her phone. The whole [b:damn] time.",N),
+('e1',"The whole class loses it. Even Miss Grimm starts dancing.",N),
+('e2',"Then you look down. Your test is still blank. Comment if you'd be failing too.",N),
+]
