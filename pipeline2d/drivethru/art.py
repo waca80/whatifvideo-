@@ -1,6 +1,6 @@
 import cairocffi as cairo, math, random
 W,H=1080,1920
-OL=(0.10,0.08,0.16)
+OL=(0.14,0.11,0.19)
 def C(r,g,b,a=1): return (r/255,g/255,b/255,a)
 def dk(c,f=0.78): return (c[0]*f,c[1]*f,c[2]*f,c[3] if len(c)>3 else 1)
 def lt(c,f=0.25): return (c[0]+(1-c[0])*f,c[1]+(1-c[1])*f,c[2]+(1-c[2])*f,c[3] if len(c)>3 else 1)
@@ -35,19 +35,23 @@ def head(ctx,x,y,s,P,mouth='flat',look=(0,0),lid=0.45,brow=0.0,blink=0.0,talk=0.
     # back hair
     if P['hair']:
         ctx.new_path(); ctx.arc(0,-10,R*1.04,math.pi*0.92,math.pi*2.08); ctx.close_path(); fill_ol(ctx,P['hair'])
-    ell(ctx,0,0,R,R*1.02); fill_ol(ctx,sk,shade=shade_right(ctx,R*0.45+turn*30,sk))
+    ell(ctx,0,0,R,R*1.02); g=cairo.RadialGradient(-R*0.35+turn*30,-R*0.45,R*0.1,0,0,R*1.12); g.add_color_stop_rgba(0,*lt(sk,0.16)); g.add_color_stop_rgba(0.55,*sk); g.add_color_stop_rgba(1,*dk(sk,0.84))
+    ctx.set_source(g); ctx.fill_preserve(); ctx.set_source_rgba(*OL); ctx.set_line_width(11); ctx.stroke()
     fx=turn*45
     if P['hair']:
         ctx.new_path(); ctx.move_to(-R*1.02,-15); ctx.curve_to(-R*1.05,-R*1.25,R*1.05,-R*1.3,R*1.02,-20)
-        ctx.curve_to(R*0.7,-R*0.55,R*0.3,-R*0.75,R*0.1+fx,-R*0.45); ctx.curve_to(-R*0.1,-R*0.8,-R*0.6,-R*0.6,-R*1.02,-15); ctx.close_path(); fill_ol(ctx,P['hair'])
+        ctx.curve_to(R*0.7,-R*0.55,R*0.3,-R*0.75,R*0.1+fx,-R*0.45); ctx.curve_to(-R*0.1,-R*0.8,-R*0.6,-R*0.6,-R*1.02,-15); ctx.close_path(); fill_ol(ctx,P['hair'],lw=11)
+        ctx.new_path(); ctx.arc(-R*0.1,-R*0.55,R*0.75,1.25*math.pi,1.6*math.pi); ctx.set_source_rgba(1,1,1,0.14); ctx.set_line_width(16); ctx.stroke()
     if P['beanie']:
-        bc=P['beanie']; ctx.new_path(); ctx.move_to(-R*1.06,-R*0.5); ctx.curve_to(-R*1.1,-R*1.7,R*1.1,-R*1.7,R*1.06,-R*0.5); ctx.close_path(); fill_ol(ctx,bc,shade=shade_right(ctx,R*0.5,bc))
+        bc=P['beanie']; ctx.new_path(); ctx.move_to(-R*1.06,-R*0.5); ctx.curve_to(-R*1.1,-R*1.7,R*1.1,-R*1.7,R*1.06,-R*0.5); ctx.close_path(); g=cairo.LinearGradient(-R,-R*1.5,R,-R*0.4); g.add_color_stop_rgba(0,*lt(bc,0.15)); g.add_color_stop_rgba(1,*dk(bc,0.82)); ctx.set_source(g); ctx.fill_preserve(); ctx.set_source_rgba(*OL); ctx.set_line_width(11); ctx.stroke()
+        for k in range(-5,6): ctx.move_to(k*R*0.18,-R*1.35+abs(k)*6); ctx.curve_to(k*R*0.2,-R*1.0,k*R*0.2,-R*0.9,k*R*0.19,-R*0.8)
+        ctx.set_source_rgba(*dk(bc,0.8)); ctx.set_line_width(3); ctx.stroke()
         rrect(ctx,-R*1.12,-R*0.78,R*2.24,R*0.32,30); fill_ol(ctx,dk(bc,0.88))
         for k in range(-6,7): ctx.move_to(k*R*0.16,-R*0.73); ctx.line_to(k*R*0.16,-R*0.5)
         ctx.set_source_rgba(*dk(bc,0.7)); ctx.set_line_width(4); ctx.stroke()
         ell(ctx,0,-R*1.55,30,28); fill_ol(ctx,dk(bc,0.9))
     # eyes
-    ex=R*0.38; ey=-R*0.02; er=R*0.27
+    ex=R*0.4; ey=-R*0.02; er=R*0.3
     for sx in (-1,1):
         cx=sx*ex+fx
         ell(ctx,cx,ey,er,er*1.05); fill_ol(ctx,(1,0.93,0.93,1) if P['eyes_red'] else (1,1,1,1),lw=8)
@@ -74,7 +78,7 @@ def head(ctx,x,y,s,P,mouth='flat',look=(0,0),lid=0.45,brow=0.0,blink=0.0,talk=0.
         by=ey-er*1.22-brow*15; ctx.move_to(cx-er*0.8,by+sx*brow*-12*(-1)); ctx.line_to(cx+er*0.8,by-sx*brow*12*(-1))
         ctx.set_source_rgba(*P['brows']); ctx.set_line_width(14); ctx.stroke()
         # blush
-        ell(ctx,cx+sx*er*0.55,ey+er*1.45,er*0.5,er*0.28); ctx.set_source_rgba(1,0.45,0.55,0.35); ctx.fill()
+        ell(ctx,cx+sx*er*0.35,ey+er*1.55,er*0.62,er*0.36); ctx.set_source_rgba(1,0.42,0.55,0.5); ctx.fill()
     # nose
     ctx.new_path(); ctx.move_to(fx-6,R*0.25); ctx.curve_to(fx-22,R*0.32,fx-14,R*0.42,fx+6,R*0.4); ctx.set_source_rgba(*dk(sk,0.65)); ctx.set_line_width(6); ctx.stroke()
     # mouth
@@ -93,30 +97,39 @@ def head(ctx,x,y,s,P,mouth='flat',look=(0,0),lid=0.45,brow=0.0,blink=0.0,talk=0.
         ctx.save(); ell(ctx,mx,my+hh*0.3,ww,hh*0.6+6); ctx.clip(); ell(ctx,mx,my+hh*0.85,ww*0.6,hh*0.35); ctx.set_source_rgba(0.95,0.45,0.5,1); ctx.fill()
         ctx.rectangle(mx-ww,my+hh*0.3-hh*0.6-6,ww*2,12); ctx.set_source_rgba(1,1,1,1); ctx.fill(); ctx.restore()
     ctx.restore()
-def body(ctx,x,y,s,P,arms=((0.3,0.2),(0.3,0.2)),hold=None):
-    # torso hoodie, origin at neck
+def body(ctx,x,y,s,P,arms=((0.06,0.06),(0.06,0.06)),hold=None,belt=False):
+    # small torso, origin at neck
     ctx.save(); ctx.translate(x,y); ctx.scale(s,s)
     hc=P['hood']
-    ctx.new_path(); ctx.move_to(-120,0); ctx.curve_to(-190,30,-200,200,-200,420); ctx.line_to(200,420); ctx.curve_to(200,200,190,30,120,0); ctx.close_path()
-    fill_ol(ctx,hc,shade=shade_right(ctx,70,hc))
-    ctx.new_path(); ctx.move_to(-95,0); ctx.curve_to(-60,60,60,60,95,0); fill_ol(ctx,dk(hc,0.85))
-    for sx in (-1,1): ctx.move_to(sx*30,40); ctx.line_to(sx*36,140)
-    ctx.set_source_rgba(0.96,0.96,0.96,1); ctx.set_line_width(8); ctx.stroke()
-    rrect(ctx,-100,250,200,90,30); ctx.set_source_rgba(*dk(hc,0.85)); ctx.fill_preserve(); ctx.set_source_rgba(*OL); ctx.set_line_width(7); ctx.stroke()
-    # arms: (angle from down, bend)
-    for sx,(a,b) in zip((-1,1),arms):
-        sxp=sx*165; syp=60
-        ex_=sxp+sx*math.sin(a)*170; ey_=syp+math.cos(a)*170
-        hx=ex_+sx*math.sin(a+b)*150; hy=ey_+math.cos(a+b)*150
+    def torso():
+        ctx.new_path(); ctx.move_to(-70,0); ctx.curve_to(-125,5,-140,40,-140,120); ctx.line_to(-128,380); ctx.line_to(128,380); ctx.line_to(140,120); ctx.curve_to(140,40,125,5,70,0); ctx.close_path()
+    torso(); g=cairo.LinearGradient(-140,0,140,0); g.add_color_stop_rgba(0,*lt(hc,0.12)); g.add_color_stop_rgba(0.6,*hc); g.add_color_stop_rgba(1,*dk(hc,0.8)); ctx.set_source(g); ctx.fill_preserve()
+    ctx.save(); ctx.clip(); ell(ctx,0,10,120,55); ctx.set_source_rgba(0,0,0,0.25); ctx.fill()
+    ctx.move_to(-60,250); ctx.curve_to(-20,270,20,270,60,250); ctx.set_source_rgba(*dk(hc,0.8)); ctx.set_line_width(5); ctx.stroke()
+    ctx.restore(); torso(); ctx.set_source_rgba(*OL); ctx.set_line_width(11); ctx.stroke()
+    ctx.new_path(); ctx.move_to(-80,8); ctx.curve_to(-50,55,50,55,80,8); ctx.set_source_rgba(*OL); ctx.set_line_width(9); ctx.stroke()
+    for sx in (-1,1):
+        ctx.move_to(sx*22,40); ctx.curve_to(sx*24,80,sx*18,110,sx*26,140); ctx.set_source_rgba(0.95,0.95,0.95,1); ctx.set_line_width(7); ctx.stroke()
+        ell(ctx,sx*26,146,7,10); ctx.set_source_rgba(0.75,0.75,0.78,1); ctx.fill()
+    rrect(ctx,-80,240,160,80,26); ctx.set_source_rgba(*dk(hc,0.88)); ctx.fill_preserve(); ctx.set_source_rgba(*OL); ctx.set_line_width(7); ctx.stroke()
+    if belt:
+        ctx.move_to(-130,20); ctx.line_to(110,370); ctx.set_source_rgba(*OL); ctx.set_line_width(40); ctx.stroke(); ctx.move_to(-130,20); ctx.line_to(110,370); ctx.set_source_rgba(0.25,0.25,0.3,1); ctx.set_line_width(28); ctx.stroke()
+    for sx,(a_,b_) in zip((-1,1),arms):
+        sxp=sx*118; syp=50
+        ex_=sxp+sx*math.sin(a_)*140; ey_=syp+math.cos(a_)*140
+        hx=ex_+sx*math.sin(a_+b_)*125; hy=ey_+math.cos(a_+b_)*125
         ctx.new_path(); ctx.move_to(sxp,syp); ctx.line_to(ex_,ey_); ctx.line_to(hx,hy)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-        ctx.set_source_rgba(*OL); ctx.set_line_width(84); ctx.stroke_preserve(); ctx.set_source_rgba(*hc); ctx.set_line_width(68); ctx.stroke()
-        ell(ctx,hx,hy,36,36); fill_ol(ctx,P['skin'])
+        ctx.set_source_rgba(*OL); ctx.set_line_width(82); ctx.stroke_preserve(); ctx.set_source_rgba(*(lt(hc,0.06) if sx<0 else dk(hc,0.9))); ctx.set_line_width(62); ctx.stroke()
+        ell(ctx,hx,hy,34,32); g=cairo.RadialGradient(hx-10,hy-10,4,hx,hy,36); g.add_color_stop_rgba(0,*lt(P['skin'],0.12)); g.add_color_stop_rgba(1,*dk(P['skin'],0.88)); ctx.set_source(g); ctx.fill_preserve(); ctx.set_source_rgba(*OL); ctx.set_line_width(9); ctx.stroke()
+        ctx.new_path(); ctx.arc(hx,hy+4,16,0.15*math.pi,0.85*math.pi); ctx.set_source_rgba(*dk(P['skin'],0.6)); ctx.set_line_width(4); ctx.stroke()
         if hold=='keys' and sx==1:
-            ctx.save(); ctx.translate(hx,hy-40); ctx.rotate(hold_ang[0])
-            ell(ctx,0,-30,24,24); ctx.set_source_rgba(*OL); ctx.set_line_width(8); ctx.stroke()
-            for k in range(3): rrect(ctx,-10+k*14,-10,12,60,4); fill_ol(ctx,C(220,200,90),lw=5)
+            ctx.save(); ctx.translate(hx,hy-38); ctx.rotate(hold_ang[0])
+            ell(ctx,0,-30,24,24); ctx.set_source_rgba(0.8,0.8,0.85,1); ctx.set_line_width(8); ctx.stroke()
+            for k in range(3): rrect(ctx,-14+k*14,-14,12,58,4); fill_ol(ctx,C(225,200,90),lw=5)
             ctx.restore()
+        if hold=='phone' and sx==1:
+            rrect(ctx,hx-40,hy-150,80,150,16); fill_ol(ctx,C(30,30,40))
     ctx.restore()
 hold_ang=[0.0]
 def raccoon(ctx,x,y,s,talk=0.0,nug=True):
