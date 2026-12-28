@@ -1,0 +1,23 @@
+N='am_onyx'; W='af_nicole'
+LINES=[
+('h1',"If a woman in a mask asks if she's pretty, do not say yes. And whatever you do, do not say no.",N),
+('a1',"This is the legend of Kuchisake onna. The slit mouthed woman.",N),
+('a2',"Japan, nineteen seventy nine. Kids walking home from cram school at night all start telling the same story.",N),
+('a3',"A tall woman in a long coat, with a surgical mask over her face, waits under a streetlight.",N),
+('b1',"She steps in front of you, and asks one question.",N),
+('b2',"Am I pretty?",W),
+('b3',"Say no, and she pulls out a pair of scissors.",N),
+('b4',"Say yes, and she slowly pulls down her mask.",N),
+('b5',"Her mouth is cut from ear to ear.",N),
+('b6',"How about now?",W),
+('c1',"Say no, and it's over. Say yes, and she gives you a smile just like hers.",N),
+('c2',"The rumor spread so fast that teachers walked kids home, and police patrolled the streets at night.",N),
+('c3',"Police even arrested someone in Himeji for dressing up as her, carrying a knife.",N),
+('d1',"So how do you survive? The kids came up with rules.",N),
+('d2',"Tell her she looks average. While she's confused, run.",N),
+('d3',"Throw hard candy at her feet. She'll stop to pick it up.",N),
+('d4',"Or say the word pomade. Three times.",N),
+('e1',"But don't try to outrun her. Some kids swore she could run a hundred meters in six seconds.",N),
+('e2',"So if you ever see a woman in a mask, alone, under a streetlight, have your answer ready.",N),
+('e3',"Follow for more legends you should never test.",N),
+]

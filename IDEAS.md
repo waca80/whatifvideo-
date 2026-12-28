@@ -26,3 +26,13 @@ Style: Blender low-poly 3D (pipeline_lowpoly + /home/claude/sneeze template), HU
 - [ ] Centralia: the town that's been on fire since 1962
 - [ ] Steven Callahan: 76 days adrift in a raft
 - [ ] The man who survived two atomic bombs (Tsutomu Yamaguchi)
+
+## Folklore horror (rules hook, DreadLore-style 2D)
+- [x] Kuchisake-onna (Am I pretty?)
+- [ ] Teke Teke
+- [ ] Hitobashira / Hanako-san
+- [ ] La Llorona
+- [ ] Wendigo (never say its name)
+- [ ] Rake
+- [ ] Aka Manto (red or blue paper)
+- [ ] Bloody Mary rules
