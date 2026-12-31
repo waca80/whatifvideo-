@@ -29,10 +29,10 @@ Style: Blender low-poly 3D (pipeline_lowpoly + /home/claude/sneeze template), HU
 
 ## Folklore horror (rules hook, DreadLore-style 2D)
 - [x] Kuchisake-onna (Am I pretty?)
-- [ ] Teke Teke
+- [x] Teke Teke
 - [ ] Hitobashira / Hanako-san
 - [ ] La Llorona
 - [ ] Wendigo (never say its name)
 - [ ] Rake
-- [ ] Aka Manto (red or blue paper)
+- [x] Aka Manto (red or blue paper)
 - [ ] Bloody Mary rules
